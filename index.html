@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satya Steel | Industrial Supremacy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #080808;
+            --bg-panel: #0F0F0F;
+            --bg-card: #161616;
+            --molten-orange: #E85D04;
+            --forge-amber: #FAA307;
+            --chrome-silver: #D6D6D6;
+            --deep-gold: #C9A84C;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-sub: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .cursor-dot, .cursor-ring { display: none !important; }
+            * { cursor: auto !important; }
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--chrome-silver);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .cursor-dot { width: 6px; height: 6px; background: var(--molten-orange); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.1s; box-shadow: 0 0 10px var(--molten-orange); }
+        .cursor-ring { width: 36px; height: 36px; border: 1px solid rgba(232,93,4,0.6); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: left 0.15s ease-out, top 0.15s ease-out; }
+
+        /* Navbar */
+        #navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+            transition: background 0.4s, border-bottom 0.4s, padding 0.4s;
+            padding: 25px 0; border-bottom: 1px solid transparent;
+        }
+        #navbar.scrolled {
+            background: rgba(8,8,8,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--molten-orange);
+            padding: 15px 0;
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1600px; margin: 0 auto; padding: 0 40px; }
+        .logo { font-family: var(--font-display); font-size: 2.2rem; display: flex; align-items: center; user-select: none; }
+        .logo-white { color: #fff; letter-spacing: 2px;}
+        .logo-bar { width: 2px; height: 1.8rem; background: var(--molten-orange); margin: 0 12px; }
+        .logo-orange { color: var(--molten-orange); letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 35px; }
+        .nav-links a {
+            color: var(--chrome-silver); text-decoration: none; font-size: 0.85rem; font-weight: 700;
+            letter-spacing: 3px; transition: color 0.3s; text-transform: uppercase;
+        }
+        .nav-links a:hover { color: var(--molten-orange); }
+        .btn-primary {
+            display: inline-block; border: 1px solid var(--molten-orange); color: var(--molten-orange);
+            text-decoration: none; padding: 12px 28px; font-family: var(--font-display);
+            font-size: 1.2rem; letter-spacing: 2px; transition: all 0.3s; border-radius: 2px;
+        }
+        .btn-primary:hover { background: var(--molten-orange); color: #fff; }
+
+        @media (max-width: 1100px) {
+            .nav-links { display: none; }
+        }
+
+        /* Hero */
+        #hero { position: relative; height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 0 40px; }
+        #sparks { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+        .hero-ghost {
+            position: absolute; bottom: -8vh; right: -2vw;
+            font-family: var(--font-display); font-size: 22vw;
+            color: rgba(232,93,4,0.04); line-height: 0.8; z-index: 0; user-select: none; pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 1600px; margin: 0 auto; width: 100%; }
+        h1 { display: flex; flex-direction: column; font-family: var(--font-display); font-size: clamp(6rem, 12vw, 14rem); line-height: 0.85; margin-bottom: 40px; letter-spacing: 2px; }
+        .line-1 { color: #fff; }
+        .line-2 { -webkit-text-stroke: 2px rgba(214,214,214,0.8); color: transparent; }
+        .line-3 { color: var(--molten-orange); text-shadow: 0 0 40px rgba(232,93,4,0.3); }
+        .hero-sub {
+            font-family: var(--font-sub); font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-style: italic; color: var(--chrome-silver); max-width: 800px;
+            margin-bottom: 50px; line-height: 1.2;
+        }
+        .hero-actions { display: flex; gap: 24px; flex-wrap: wrap; }
+        .btn-solid {
+            background: var(--molten-orange); color: #fff; border: 1px solid var(--molten-orange);
+            padding: 16px 48px; font-family: var(--font-display); font-size: 1.5rem;
+            letter-spacing: 2px; text-decoration: none; transition: 0.3s; border-radius: 2px;
+        }
+        .btn-solid:hover { background: #fff; color: var(--bg-dark); border-color: #fff; }
+        .btn-ghost {
+            border: 1px solid var(--chrome-silver); color: var(--chrome-silver);
+            padding: 16px 48px; font-family: var(--font-display); font-size: 1.5rem;
+            letter-spacing: 2px; text-decoration: none; transition: 0.3s; border-radius: 2px; background: transparent;
+        }
+        .btn-ghost:hover { border-color: var(--molten-orange); color: var(--molten-orange); }
+
+        .scroll-indicator { position: absolute; bottom: 40px; left: 40px; display: flex; flex-direction: column; align-items: center; z-index: 2; height: 120px; }
+        .scroll-text { transform: rotate(90deg) translateX(30px); transform-origin: left top; font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 4px; color: var(--molten-orange); }
+        .scroll-line { width: 1px; height: 60px; background: rgba(232,93,4,0.3); margin-top: 40px; position: relative; overflow: hidden; }
+        .scroll-line::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 50%;
+            background: var(--molten-orange); animation: scrollLine 2s infinite ease-in-out;
+        }
+        @keyframes scrollLine { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+
+        /* Animations */
+        .fade-up { opacity: 0; transform: translateY(40px); transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--delay, 0s); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* Stats */
+        #stats { display: flex; background: var(--bg-panel); border-top: 1px solid rgba(232,93,4,0.15); border-bottom: 1px solid rgba(232,93,4,0.15); }
+        .stat-item { flex: 1; padding: 70px 40px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .stat-divider { width: 1px; background: linear-gradient(to bottom, transparent, rgba(232,93,4,0.5), transparent); }
+        .stat-num { font-family: var(--font-display); font-size: clamp(4rem, 6vw, 6rem); color: var(--molten-orange); line-height: 1; margin-bottom: 15px; }
+        .stat-label { font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 4px; font-weight: 700; color: var(--chrome-silver); text-transform: uppercase; }
+        @media (max-width: 900px) { #stats { flex-direction: column; } .stat-divider { height: 1px; width: 100%; background: linear-gradient(to right, transparent, rgba(232,93,4,0.5), transparent); } }
+
+        /* CEO Spotlight */
+        .section-padding { padding: 140px 40px; position: relative; }
+        .container { max-width: 1600px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
+        .two-col { display: grid; grid-template-columns: 4fr 6fr; gap: 100px; align-items: center; }
+        @media(max-width: 1000px) { .two-col { grid-template-columns: 1fr; gap: 60px; } }
+        
+        .photo-placeholder {
+            position: relative; width: 100%; aspect-ratio: 3/4; border: 1px solid rgba(232,93,4,0.15);
+            display: flex; align-items: center; justify-content: center; background: #060606;
+        }
+        .photo-placeholder::before, .photo-placeholder::after {
+            content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--molten-orange); transition: 0.3s;
+        }
+        .photo-placeholder::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .photo-placeholder::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+        .frame-corners { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+        .frame-corners::before, .frame-corners::after {
+            content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--molten-orange);
+        }
+        .frame-corners::before { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+        .frame-corners::after { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+        .placeholder-text { font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 3px; color: var(--molten-orange); opacity: 0.8; user-select: none; padding: 20px; text-align: center; }
+        
+        .eyebrow { font-family: var(--font-body); font-size: 0.9rem; letter-spacing: 5px; color: var(--molten-orange); font-weight: 700; margin-bottom: 25px; }
+        .ceo-name { font-family: var(--font-display); font-size: clamp(5rem, 8vw, 8rem); line-height: 0.9; color: #fff; margin-bottom: 40px; }
+        .ceo-quote { font-family: var(--font-sub); font-size: clamp(2rem, 3vw, 2.5rem); font-style: italic; color: var(--deep-gold); line-height: 1.35; margin-bottom: 40px; }
+        .ceo-bio { font-size: 1.15rem; line-height: 1.8; color: var(--chrome-silver); margin-bottom: 50px; max-width: 650px; }
+        .signature-line { height: 1px; width: 100%; background: linear-gradient(to right, var(--molten-orange), transparent); margin-bottom: 30px; }
+        .ceo-badge { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 3px; color: rgba(255,255,255,0.6); }
+
+        /* Carousel */
+        .section-title { font-family: var(--font-display); font-size: clamp(4rem, 6vw, 6rem); color: #fff; margin-bottom: 60px; line-height: 0.9; }
+        .carousel-wrapper { position: relative; width: 100%; margin: 0 auto; }
+        .carousel-track-container { width: 100%; overflow: hidden; position: relative; height: 65vh; min-height: 500px; }
+        .carousel-track { padding: 0; margin: 0; list-style: none; position: relative; height: 100%; display: flex; transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1); }
+        .carousel-slide { flex: 0 0 100%; height: 100%; padding: 0; }
+        .carousel-slide .photo-placeholder { height: 100%; aspect-ratio: auto; }
+        .carousel-nav-wrap { display: flex; align-items: center; justify-content: space-between; margin-top: 40px; }
+        .carousel-button { background: transparent; border: 1px solid var(--chrome-silver); color: #fff; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; font-size: 2rem; transition: 0.3s; font-family: var(--font-body); }
+        .carousel-button:hover { background: var(--molten-orange); border-color: var(--molten-orange); }
+        .carousel-counter { font-family: var(--font-display); font-size: 2.5rem; letter-spacing: 4px; color: #fff; }
+        #slide-current { color: var(--molten-orange); }
+        .carousel-dots { display: flex; justify-content: center; gap: 12px; margin-top: 30px; }
+        .carousel-dot { width: 50px; height: 2px; background: rgba(255,255,255,0.2); border: none; transition: 0.4s; padding: 0; }
+        .carousel-dot.current-indicator { background: var(--molten-orange); }
+
+        /* Global DOMINANCE Map */
+        .global-ghost {
+            position: absolute; top: 15vh; left: 0; width: 100%; text-align: center;
+            font-family: var(--font-display); font-size: 25vw;
+            color: rgba(232,93,4,0.02); line-height: 0.8; z-index: 0; user-select: none; pointer-events: none;
+        }
+        .regions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 50px; margin-top: 80px; }
+        .region-card { background: rgba(15,15,15,0.6); backdrop-filter: blur(8px); padding: 50px; border: 1px solid rgba(255,255,255,0.03); transition: 0.4s; border-left: 2px solid transparent; }
+        .region-card:hover { border-left-color: var(--molten-orange); background: rgba(22,22,22,0.9); border-color: rgba(255,255,255,0.08); transform: translateX(10px); }
+        .region-card h3 { font-family: var(--font-display); font-size: 3rem; letter-spacing: 3px; color: #fff; margin-bottom: 25px; }
+        .r-divider { height: 1px; width: 100%; background: linear-gradient(to right, rgba(232,93,4,0.6), transparent); margin-bottom: 25px; }
+        .region-card p { font-size: 1.1rem; color: var(--chrome-silver); line-height: 1.6; }
+
+        /* Technology */
+        .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 50px; }
+        @media(max-width: 900px) { .tech-grid { grid-template-columns: 1fr; } }
+        .tech-card { background: var(--bg-card); padding: 60px; position: relative; transition: transform 0.4s; }
+        .tech-card:hover { transform: translateY(-15px); }
+        .t-top { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(to right, var(--molten-orange), transparent); }
+        .tech-card h4 { font-family: var(--font-display); font-size: 2.5rem; letter-spacing: 2px; color: #fff; margin-bottom: 20px; }
+        .tech-card p { font-family: var(--font-body); font-size: 1.15rem; color: var(--chrome-silver); line-height: 1.7; }
+
+        /* Legacy Timeline */
+        .timeline-container { position: relative; padding: 60px 0; overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none; cursor: grab; }
+        .timeline-container::-webkit-scrollbar { display: none; }
+        .timeline-container:active { cursor: grabbing; }
+        .timeline-line { position: absolute; top: 50%; left: 0; width: max(100%, 1400px); height: 1px; background: rgba(255,255,255,0.1); z-index: 1; }
+        .timeline-items { display: flex; justify-content: space-between; min-width: 1400px; position: relative; z-index: 2; padding: 0 40px; }
+        .tl-item { display: flex; flex-direction: column; align-items: center; width: 220px; text-align: center; }
+        .tl-year { font-family: var(--font-display); font-size: 4rem; color: var(--molten-orange); margin-bottom: 30px; line-height: 1; }
+        .tl-dot { width: 16px; height: 16px; background: var(--bg-dark); border: 2px solid var(--molten-orange); border-radius: 50%; margin-bottom: 30px; transition: 0.3s; box-shadow: 0 0 0 4px rgba(232,93,4,0.1); }
+        .tl-item:hover .tl-dot { background: var(--molten-orange); box-shadow: 0 0 15px var(--molten-orange); }
+        .tl-desc { font-family: var(--font-sub); font-size: 1.4rem; font-style: italic; color: #fff; line-height: 1.4; }
+
+        /* Footer */
+        footer { background: #020202; position: relative; padding-top: 100px; text-align: center; overflow: hidden; }
+        .footer-top-line { position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(to right, transparent, var(--molten-orange), transparent); }
+        .footer-logo { font-family: var(--font-display); font-size: clamp(6rem, 18vw, 18rem); color: #fff; line-height: 0.75; letter-spacing: 5px; margin-bottom: 20px; }
+        .footer-tag { font-family: var(--font-sub); font-size: clamp(1.5rem, 3vw, 2.2rem); font-style: italic; color: var(--chrome-silver); margin-bottom: 80px; }
+        .footer-cols { display: grid; grid-template-columns: repeat(3, 1fr); text-align: left; gap: 60px; margin-bottom: 100px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 80px; }
+        @media(max-width: 800px) { .footer-cols { grid-template-columns: 1fr; text-align: center; } }
+        .f-col h5 { font-family: var(--font-display); font-size: 1.8rem; color: var(--molten-orange); margin-bottom: 25px; letter-spacing: 3px; }
+        .f-col p, .f-col a { color: var(--chrome-silver); font-size: 1.05rem; line-height: 1.8; text-decoration: none; transition: 0.3s; display: inline-block; margin-bottom: 10px; font-weight: 500;}
+        .f-col a:hover { color: var(--molten-orange); }
+        .footer-bottom { background: #000; padding: 25px; font-size: 0.85rem; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 3px; }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-white">SATYA</span><span class="logo-bar"></span><span class="logo-orange">STEEL</span>
+            </div>
+            <div class="nav-links">
+                <a href="#legacy">Legacy</a>
+                <a href="#operations">Operations</a>
+                <a href="#technology">Technology</a>
+                <a href="#global">Global</a>
+                <a href="#leadership">Leadership</a>
+            </div>
+            <a href="#contact" class="btn-primary">FORGE A PARTNERSHIP</a>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <canvas id="sparks"></canvas>
+        <div class="hero-ghost">STEEL</div>
+        <div class="hero-content">
+            <h1 class="fade-up" style="--delay: 0.2s">
+                <span class="line-1">FORGED</span>
+                <span class="line-2">BEYOND</span>
+                <span class="line-3">LIMITS.</span>
+            </h1>
+            <p class="hero-sub fade-up" style="--delay: 0.4s">Seven continents. One name. The steel that holds the world together.</p>
+            <div class="hero-actions fade-up" style="--delay: 0.6s">
+                <a href="#legacy" class="btn-solid">OUR LEGACY</a>
+                <a href="#leadership" class="btn-ghost">MEET MR. SATYA NARAYAN</a>
+            </div>
+        </div>
+        <div class="scroll-indicator fade-up" style="--delay: 0.9s">
+            <div class="scroll-text">SCROLL</div>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <section id="stats" class="fade-up">
+        <div class="stat-item">
+            <div class="stat-num" data-target="7">0</div>
+            <div class="stat-label">CONTINENTS ACTIVE</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <div class="stat-num" data-target="50" data-suffix="+">0</div>
+            <div class="stat-label">YEARS OF DOMINANCE</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <div class="stat-num" data-target="12" data-suffix="M+">0</div>
+            <div class="stat-label">METRIC TONS ANNUALLY</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+            <div class="stat-num" data-target="48000" data-suffix="+">0</div>
+            <div class="stat-label">WORKFORCE WORLDWIDE</div>
+        </div>
+    </section>
+
+    <section id="leadership" class="section-padding">
+        <div class="container two-col">
+            <div class="col-left fade-up">
+                <div class="photo-placeholder">
+                    <div class="frame-corners"></div>
+                    <span class="placeholder-text">[ PHOTO OF MR. SATYA NARAYAN<br>— INSERT IMAGE ]</span>
+                </div>
+            </div>
+            <div class="col-right fade-up" style="--delay: 0.2s">
+                <div class="eyebrow">VISIONARY · FOUNDER · CEO</div>
+                <h2 class="ceo-name">MR. SATYA NARAYAN</h2>
+                <p class="ceo-quote">"Steel is not just metal. It is the skeleton of civilization — and we are its architects."</p>
+                <p class="ceo-bio">From a single foundry, Mr. Narayan forged a continental empire over five decades. His revolutionary approach to metallurgy and relentless pursuit of industrial perfection have made Satya Steel the backbone of modern infrastructure. He remains the undisputed architect of our global dominance.</p>
+                <div class="signature-line"></div>
+                <div class="ceo-badge">CHAIRMAN & CEO — SATYA STEEL GLOBAL</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="operations" class="section-padding" style="background: var(--bg-panel); border-top: 1px solid rgba(232,93,4,0.1); border-bottom: 1px solid rgba(232,93,4,0.1);">
+        <div class="container">
+            <h2 class="section-title fade-up">OPERATIONS ACROSS THE WORLD</h2>
+            <div class="carousel-wrapper fade-up" style="--delay: 0.2s">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track">
+                        <li class="carousel-slide">
+                            <div class="photo-placeholder landscape">
+                                <div class="frame-corners"></div>
+                                <span class="placeholder-text">[ GALLERY IMAGE 1 — INSERT PHOTO ]</span>
+                            </div>
+                        </li>
+                        <li class="carousel-slide">
+                            <div class="photo-placeholder landscape">
+                                <div class="frame-corners"></div>
+                                <span class="placeholder-text">[ GALLERY IMAGE 2 — INSERT PHOTO ]</span>
+                            </div>
+                        </li>
+                        <li class="carousel-slide">
+                            <div class="photo-placeholder landscape">
+                                <div class="frame-corners"></div>
+                                <span class="placeholder-text">[ GALLERY IMAGE 3 — INSERT PHOTO ]</span>
+                            </div>
+                        </li>
+                        <li class="carousel-slide">
+                            <div class="photo-placeholder landscape">
+                                <div class="frame-corners"></div>
+                                <span class="placeholder-text">[ GALLERY IMAGE 4 — INSERT PHOTO ]</span>
+                            </div>
+                        </li>
+                        <li class="carousel-slide">
+                            <div class="photo-placeholder landscape">
+                                <div class="frame-corners"></div>
+                                <span class="placeholder-text">[ GALLERY IMAGE 5 — INSERT PHOTO ]</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="carousel-nav-wrap">
+                    <button class="carousel-button carousel-button--left">&lt;</button>
+                    <div class="carousel-counter"><span id="slide-current">01</span> / 05</div>
+                    <button class="carousel-button carousel-button--right">&gt;</button>
+                </div>
+                <div class="carousel-dots">
+                    <button class="carousel-dot current-indicator"></button>
+                    <button class="carousel-dot"></button>
+                    <button class="carousel-dot"></button>
+                    <button class="carousel-dot"></button>
+                    <button class="carousel-dot"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="global" class="section-padding">
+        <div class="global-ghost">GLOBAL</div>
+        <div class="container">
+            <h2 class="section-title fade-up">ONE EMPIRE.<br>EVERY CONTINENT.</h2>
+            <div class="regions-grid">
+                <div class="region-card fade-up">
+                    <h3>ASIA PACIFIC</h3>
+                    <div class="r-divider"></div>
+                    <p>The manufacturing heartland of our advanced alloys.</p>
+                </div>
+                <div class="region-card fade-up" style="--delay:0.1s">
+                    <h3>SOUTH ASIA</h3>
+                    <div class="r-divider"></div>
+                    <p>Foundations of raw material extraction.</p>
+                </div>
+                <div class="region-card fade-up" style="--delay:0.2s">
+                    <h3>EUROPE</h3>
+                    <div class="r-divider"></div>
+                    <p>Precision engineering and aerospace supply.</p>
+                </div>
+                <div class="region-card fade-up" style="--delay:0.3s">
+                    <h3>NORTH AMERICA</h3>
+                    <div class="r-divider"></div>
+                    <p>Infrastructure supremacy and HQ operations.</p>
+                </div>
+                <div class="region-card fade-up" style="--delay:0.4s">
+                    <h3>SOUTH AMERICA</h3>
+                    <div class="r-divider"></div>
+                    <p>Ore processing and shipping logistics worldwide.</p>
+                </div>
+                <div class="region-card fade-up" style="--delay:0.5s">
+                    <h3>MIDDLE EAST & AFRICA</h3>
+                    <div class="r-divider"></div>
+                    <p>Energy matrix operations and expansion forging.</p>
+                </div>
+                <div class="region-card fade-up" style="--delay:0.6s">
+                    <h3>OCEANIA</h3>
+                    <div class="r-divider"></div>
+                    <p>Deep-sea maritime steel technologies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="technology" class="section-padding" style="background: #0A0A0A;">
+        <div class="container">
+            <h2 class="section-title fade-up">METALLURGY REIMAGINED</h2>
+            <div class="tech-grid">
+                <div class="tech-card fade-up">
+                    <div class="t-top"></div>
+                    <h4>ALLOY INTELLIGENCE</h4>
+                    <p>AI-driven alloy composition systems ensuring molecular perfection before the pour.</p>
+                </div>
+                <div class="tech-card fade-up" style="--delay:0.1s">
+                    <div class="t-top"></div>
+                    <h4>ZERO-WASTE FORGE</h4>
+                    <p>Carbon-negative smelting process redefining planetary industrial responsibility.</p>
+                </div>
+                <div class="tech-card fade-up" style="--delay:0.2s">
+                    <div class="t-top"></div>
+                    <h4>NANO-STEEL MATRIX</h4>
+                    <p>Tensile strength consistently breaking beyond standard aerospace-grade boundaries.</p>
+                </div>
+                <div class="tech-card fade-up" style="--delay:0.3s">
+                    <div class="t-top"></div>
+                    <h4>LIVE PLANT MONITORING</h4>
+                    <p>Real-time continental operations dashboard for seamless integrated sovereignty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="legacy" class="section-padding">
+        <div class="container">
+            <h2 class="section-title fade-up">THE MARCH OF EMPIRE</h2>
+            <div class="timeline-container fade-up" style="--delay:0.2s">
+                <div class="timeline-line"></div>
+                <div class="timeline-items">
+                   <div class="tl-item">
+                       <div class="tl-year">1974</div>
+                       <div class="tl-dot"></div>
+                       <div class="tl-desc">The First Foundry is lit.</div>
+                   </div>
+                   <div class="tl-item">
+                       <div class="tl-year">1988</div>
+                       <div class="tl-dot"></div>
+                       <div class="tl-desc">First Continental Expansion.</div>
+                   </div>
+                   <div class="tl-item">
+                       <div class="tl-year">2001</div>
+                       <div class="tl-dot"></div>
+                       <div class="tl-desc">Breakthrough in Nano-Alloy.</div>
+                   </div>
+                   <div class="tl-item">
+                       <div class="tl-year">2010</div>
+                       <div class="tl-dot"></div>
+                       <div class="tl-desc">Global HQ Established.</div>
+                   </div>
+                   <div class="tl-item">
+                       <div class="tl-year">2024</div>
+                       <div class="tl-dot"></div>
+                       <div class="tl-desc">50 Years of Supreme Dominance.</div>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="fade-up">
+        <div class="footer-top-line"></div>
+        <div class="footer-main">
+            <h1 class="footer-logo">SATYA STEEL</h1>
+            <p class="footer-tag">The strength behind every skyline.</p>
+        </div>
+        <div class="footer-cols container">
+            <div class="f-col">
+                <h5>HEADQUARTERS</h5>
+                <p>[ SATYA TOWER - INSERT ADDRESS ]<br>Continental Hub, Sector 1</p>
+            </div>
+            <div class="f-col">
+                <h5>QUICK LINKS</h5>
+                <a href="#legacy">Legacy Timeline</a><br>
+                <a href="#operations">Global Operations</a><br>
+                <a href="#technology">Technology Matrix</a>
+            </div>
+            <div class="f-col">
+                <h5>SOCIAL NETWORK</h5>
+                <a href="#">[ LINKEDIN ]</a><br>
+                <a href="#">[ GLOBAL INDEX ]</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Satya Steel Corporation. All rights reserved. Established 1974.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorRing = document.querySelector('.cursor-ring');
+        
+        window.addEventListener('mousemove', (e) => {
+            if(cursorDot && cursorRing) {
+                cursorDot.style.left = e.clientX + 'px';
+                cursorDot.style.top = e.clientY + 'px';
+                cursorRing.style.left = e.clientX + 'px';
+                cursorRing.style.top = e.clientY + 'px';
+            }
+        });
+
+        // Navbar scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    if (entry.target.id === 'stats') {
+                        animateCounters();
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Animated Counters
+        let countersAnimated = false;
+        function animateCounters() {
+            if (countersAnimated) return;
+            countersAnimated = true;
+            document.querySelectorAll('.stat-num').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const suffix = counter.getAttribute('data-suffix') || '';
+                const duration = 2500; // ms
+                
+                // Keep it simple
+                const stepTime = 16;
+                const steps = duration / stepTime;
+                const increment = target / steps;
+                
+                let current = 0;
+                const update = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current) + suffix;
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target + suffix;
+                    }
+                };
+                update();
+            });
+        }
+
+        // Canvas Particles (Sparks)
+        const canvas = document.getElementById('sparks');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let particles = [];
+        class Particle {
+            constructor() {
+                this.reset(true);
+            }
+            reset(randomY = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = randomY ? Math.random() * canvas.height : canvas.height + 10;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedY = Math.random() * -1 - 0.5;
+                this.speedX = (Math.random() - 0.5) * 1.5;
+                this.life = Math.random() * 0.5 + 0.2;
+                
+                const randColor = Math.random();
+                if (randColor > 0.9) this.color = '#D6D6D6';
+                else if (randColor > 0.5) this.color = '#FAA307';
+                else this.color = '#E85D04';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < -10) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                // Opacity fades out as particle approaches top
+                let alpha = this.life * (this.y / canvas.height); 
+                alpha = Math.max(0, Math.min(1, alpha));
+                ctx.globalAlpha = alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Minimum 120 particles
+        for(let i=0; i<140; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Carousel Logic
+        const track = document.querySelector('.carousel-track');
+        const slides = Array.from(track.children);
+        const nextButton = document.querySelector('.carousel-button--right');
+        const prevButton = document.querySelector('.carousel-button--left');
+        const dotNav = document.querySelector('.carousel-dots');
+        const dots = Array.from(dotNav.children);
+        const currentIndicator = document.getElementById('slide-current');
+
+        let currentSlideIndex = 0;
+        let autoPlayInterval;
+
+        function updateSlidePosition() {
+            track.style.transform = 'translateX(-' + (currentSlideIndex * 100) + '%)';
+            dots.forEach(d => d.classList.remove('current-indicator'));
+            dots[currentSlideIndex].classList.add('current-indicator');
+            currentIndicator.innerText = '0' + (currentSlideIndex + 1);
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            updateSlidePosition();
+        }
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+            updateSlidePosition();
+        }
+
+        nextButton.addEventListener('click', () => { nextSlide(); resetAutoplay(); });
+        prevButton.addEventListener('click', () => { prevSlide(); resetAutoplay(); });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlideIndex = index;
+                updateSlidePosition();
+                resetAutoplay();
+            });
+        });
+
+        function startAutoplay() {
+            autoPlayInterval = setInterval(nextSlide, 5000);
+        }
+        function resetAutoplay() {
+            clearInterval(autoPlayInterval);
+            startAutoplay();
+        }
+        startAutoplay();
+
+        const carouselWrapper = document.querySelector('.carousel-wrapper');
+        carouselWrapper.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+        carouselWrapper.addEventListener('mouseleave', startAutoplay);
+    </script>
+</body>
+</html>

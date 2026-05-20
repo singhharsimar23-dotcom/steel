@@ -1,0 +1,6 @@
+{
+  "name": "Satya Steel",
+  "description": "Industrial landing page for Satya Steel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
