@@ -50,18 +50,19 @@
         #navbar {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
             transition: background 0.4s, border-bottom 0.4s, padding 0.4s;
-            padding: 25px 0; border-bottom: 1px solid transparent;
+            padding: 22px 0; border-bottom: 1px solid transparent;
+            background: linear-gradient(to bottom, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.6) 70%, transparent 100%);
         }
         #navbar.scrolled {
-            background: rgba(8,8,8,0.95);
-            backdrop-filter: blur(12px);
+            background: rgba(8,8,8,0.97);
+            backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--molten-orange);
-            padding: 15px 0;
+            padding: 14px 0;
         }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1600px; margin: 0 auto; padding: 0 40px; }
-        .logo { font-family: var(--font-display); font-size: 2.2rem; display: flex; align-items: center; user-select: none; }
-        .logo-white { color: #fff; letter-spacing: 2px;}
-        .logo-bar { width: 2px; height: 1.8rem; background: var(--molten-orange); margin: 0 12px; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1600px; margin: 0 auto; padding: 0 48px; }
+        .logo { font-family: var(--font-display); font-size: 2rem; display: flex; align-items: center; gap: 0; user-select: none; letter-spacing: 1px; }
+        .logo-white { color: #fff; letter-spacing: 3px; }
+        .logo-bar { width: 2px; height: 1.6rem; background: var(--molten-orange); margin: 0 14px; flex-shrink: 0; }
         .logo-orange { color: var(--molten-orange); letter-spacing: 2px; }
         .nav-links { display: flex; gap: 35px; }
         .nav-links a {
@@ -81,7 +82,7 @@
         }
 
         /* Hero */
-        #hero { position: relative; height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 0 40px; }
+        #hero { position: relative; height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 120px 40px 0; }
         #sparks { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
         .hero-ghost {
             position: absolute; bottom: -8vh; right: -2vw;
@@ -141,20 +142,23 @@
         
         .photo-placeholder {
             position: relative; width: 100%; aspect-ratio: 3/4; border: 1px solid rgba(232,93,4,0.15);
-            display: flex; align-items: center; justify-content: center; background: #060606;
+            display: flex; align-items: center; justify-content: center; background: #060606; overflow: hidden;
         }
+        .photo-placeholder img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; filter: contrast(1.05) brightness(0.92); }
+        .photo-placeholder img:hover { transform: scale(1.04); }
         .photo-placeholder::before, .photo-placeholder::after {
-            content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--molten-orange); transition: 0.3s;
+            content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--molten-orange); transition: 0.3s; z-index: 2;
         }
         .photo-placeholder::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
         .photo-placeholder::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
-        .frame-corners { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+        .frame-corners { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
         .frame-corners::before, .frame-corners::after {
             content: ''; position: absolute; width: 20px; height: 20px; border: 2px solid var(--molten-orange);
         }
         .frame-corners::before { top: -2px; right: -2px; border-left: none; border-bottom: none; }
         .frame-corners::after { bottom: -2px; left: -2px; border-right: none; border-top: none; }
         .placeholder-text { font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 3px; color: var(--molten-orange); opacity: 0.8; user-select: none; padding: 20px; text-align: center; }
+        .carousel-slide .photo-placeholder img { aspect-ratio: auto; width: 100%; height: 100%; object-fit: cover; }
         
         .eyebrow { font-family: var(--font-body); font-size: 0.9rem; letter-spacing: 5px; color: var(--molten-orange); font-weight: 700; margin-bottom: 25px; }
         .ceo-name { font-family: var(--font-display); font-size: clamp(5rem, 8vw, 8rem); line-height: 0.9; color: #fff; margin-bottom: 40px; }
@@ -295,7 +299,7 @@
             <div class="col-left fade-up">
                 <div class="photo-placeholder">
                     <div class="frame-corners"></div>
-                    <span class="placeholder-text">[ PHOTO OF MR. SATYA NARAYAN<br>— INSERT IMAGE ]</span>
+                    <img src="/ceo.jpg" alt="Mr. Satya Narayan — CEO, Satya Steel" />
                 </div>
             </div>
             <div class="col-right fade-up" style="--delay: 0.2s">
@@ -318,43 +322,36 @@
                         <li class="carousel-slide">
                             <div class="photo-placeholder landscape">
                                 <div class="frame-corners"></div>
-                                <span class="placeholder-text">[ GALLERY IMAGE 1 — INSERT PHOTO ]</span>
+                                <img src="/inauguration_kalam.jpg" alt="Inauguration with Dr. A.P.J. Abdul Kalam" />
                             </div>
                         </li>
                         <li class="carousel-slide">
                             <div class="photo-placeholder landscape">
                                 <div class="frame-corners"></div>
-                                <span class="placeholder-text">[ GALLERY IMAGE 2 — INSERT PHOTO ]</span>
+                                <img src="/milestone_newspaper.jpg" alt="Historic Steel Milestone in Maharashtra" />
                             </div>
                         </li>
                         <li class="carousel-slide">
                             <div class="photo-placeholder landscape">
                                 <div class="frame-corners"></div>
-                                <span class="placeholder-text">[ GALLERY IMAGE 3 — INSERT PHOTO ]</span>
+                                <img src="/national_chronicle.jpg" alt="National Business Chronicle — Steel Manager of India" />
                             </div>
                         </li>
                         <li class="carousel-slide">
                             <div class="photo-placeholder landscape">
                                 <div class="frame-corners"></div>
-                                <span class="placeholder-text">[ GALLERY IMAGE 4 — INSERT PHOTO ]</span>
-                            </div>
-                        </li>
-                        <li class="carousel-slide">
-                            <div class="photo-placeholder landscape">
-                                <div class="frame-corners"></div>
-                                <span class="placeholder-text">[ GALLERY IMAGE 5 — INSERT PHOTO ]</span>
+                                <img src="/swiss_expansion.jpg" alt="Swiss Expansion — Satya Steel Europe" />
                             </div>
                         </li>
                     </ul>
                 </div>
                 <div class="carousel-nav-wrap">
                     <button class="carousel-button carousel-button--left">&lt;</button>
-                    <div class="carousel-counter"><span id="slide-current">01</span> / 05</div>
+                    <div class="carousel-counter"><span id="slide-current">01</span> / 04</div>
                     <button class="carousel-button carousel-button--right">&gt;</button>
                 </div>
                 <div class="carousel-dots">
                     <button class="carousel-dot current-indicator"></button>
-                    <button class="carousel-dot"></button>
                     <button class="carousel-dot"></button>
                     <button class="carousel-dot"></button>
                     <button class="carousel-dot"></button>
